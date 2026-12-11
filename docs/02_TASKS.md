@@ -12,5 +12,7 @@ Máximo 10 tareas activas. Al cerrar una tarea, se borra de aquí y se agrega un
 
 ## En curso / Pendiente
 
+- **`modern-wp-migrator 7.113.6` sin publicar:** las descargas de backups ahora se envían como adjunto binario. Falta probar en wp-admin una descarga de backup y de un archivo suelto del navegador de backups, y luego crear el tag `modern-wp-migrator-v7.113.6`.
+
 - **PUC en `wp-assets-pulse` y `wp-site-ops-toolkit`:** no traen Plugin Update Checker, así que los sitios no ven sus releases. Pendiente hasta que se decida; `consent-guard` sirve de modelo (`includes/updater.php`).
 - **Permisio (`consent-guard`) 1.0.0, publicado el 2026-11-25:** falta probarlo en un sitio real con caché de página y rastreadores reales. Para la 1.1 quedan: geolocalización, "Do not sell" (CCPA) y consentimiento compartido entre subdominios.

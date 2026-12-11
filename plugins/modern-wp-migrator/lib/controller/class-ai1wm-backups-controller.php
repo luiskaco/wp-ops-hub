@@ -425,9 +425,11 @@ class Ai1wm_Backups_Controller {
 
 			// Download file
 			if ( ( $file_handle = ai1wm_open( ai1wm_storage_path( $params ) . DIRECTORY_SEPARATOR . $file_name, 'rb' ) ) ) {
+				self::send_download_headers( $file_name );
+
 				while ( ! feof( $file_handle ) ) {
 					$file_buffer = ai1wm_read( $file_handle, 1024 * 1024 );
-					echo $file_buffer;
+					echo $file_buffer; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- binario servido como adjunto, ver send_download_headers().
 					ob_flush();
 					flush();
 				}
@@ -464,9 +466,11 @@ class Ai1wm_Backups_Controller {
 		try {
 			// Download file
 			if ( ( $file_handle = ai1wm_open( ai1wm_backup_path( $params ), 'rb' ) ) ) {
+				self::send_download_headers( ai1wm_backup_path( $params ) );
+
 				while ( ! feof( $file_handle ) ) {
 					$file_buffer = ai1wm_read( $file_handle, 1024 * 1024 );
-					echo $file_buffer;
+					echo $file_buffer; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- binario servido como adjunto, ver send_download_headers().
 					ob_flush();
 					flush();
 				}
@@ -477,5 +481,29 @@ class Ai1wm_Backups_Controller {
 		}
 
 		exit;
+	}
+
+	/**
+	 * Marca la respuesta como descarga binaria para que el navegador nunca
+	 * interprete el contenido (p. ej. un .html dentro del backup) en la sesión
+	 * del administrador.
+	 *
+	 * @param  string $file_name Nombre o ruta del archivo servido.
+	 * @return void
+	 */
+	private static function send_download_headers( $file_name ) {
+		if ( headers_sent() ) {
+			return;
+		}
+
+		$download_name = sanitize_file_name( wp_basename( (string) $file_name ) );
+		if ( $download_name === '' ) {
+			$download_name = 'download.bin';
+		}
+
+		nocache_headers();
+		header( 'Content-Type: application/octet-stream' );
+		header( 'Content-Disposition: attachment; filename="' . $download_name . '"' );
+		header( 'X-Content-Type-Options: nosniff' );
 	}
 }

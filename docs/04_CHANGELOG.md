@@ -2,6 +2,8 @@
 
 Una línea por cambio relevante, lo más reciente arriba.
 
+- `2026-12-11` — **fix(modern-wp-migrator `7.113.6`):** las dos descargas por AJAX (backup completo y archivo suelto del navegador de backups) envían `Content-Type: application/octet-stream`, `Content-Disposition: attachment` y `X-Content-Type-Options: nosniff`, para que el navegador no interprete un HTML del backup en la sesión del administrador. Hallado con Plugin Check 2.2.0 (categoría seguridad), que ya no marca avisos de salida sin escapar en los 6 plugins.
+
 - `2026-11-25` — **release(consent-guard `1.0.0`):** publicado como **Permisio** (tag `consent-guard-v1.0.0`, ZIP en el release). Comprobado que PUC encuentra la versión y su ZIP en GitHub.
 - `2026-11-25` — **chore(consent-guard):** nombre comercial **Permisio – Cookie Consent & GDPR** (cabecera, menú, panel, README y guías). El slug `consent-guard` no cambia. `README.es.md` suma el plugin y sus versiones quedan al día.
 - `2026-11-25` — **feat(consent-guard `1.0.0`):** actualizaciones automáticas con Plugin Update Checker (releases `consent-guard-v*`, hasta 100 releases revisados). +7 pruebas (62 en total). `wp-assets-pulse` y `wp-site-ops-toolkit` siguen sin PUC.
