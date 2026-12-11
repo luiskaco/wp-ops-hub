@@ -2,6 +2,8 @@
 
 Una línea por cambio relevante, lo más reciente arriba.
 
+- `2026-12-11` — **release(modern-wp-migrator `7.113.6`):** tag `modern-wp-migrator-v7.113.6`. Antes, descarga de un backup real por `admin-ajax` en local: cabeceras de adjunto presentes y archivo idéntico byte a byte.
+
 - `2026-12-11` — **fix(modern-wp-migrator `7.113.6`):** las dos descargas por AJAX (backup completo y archivo suelto del navegador de backups) envían `Content-Type: application/octet-stream`, `Content-Disposition: attachment` y `X-Content-Type-Options: nosniff`, para que el navegador no interprete un HTML del backup en la sesión del administrador. Hallado con Plugin Check 2.2.0 (categoría seguridad), que ya no marca avisos de salida sin escapar en los 6 plugins.
 
 - `2026-11-25` — **release(consent-guard `1.0.0`):** publicado como **Permisio** (tag `consent-guard-v1.0.0`, ZIP en el release). Comprobado que PUC encuentra la versión y su ZIP en GitHub.
