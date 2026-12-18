@@ -50,6 +50,7 @@ Las correcciones de seguridad del código original **no llegan solas**: hay que 
 
 | Versión | Fecha | Cambio |
 |---|---|---|
+| `7.113.7` | 2026-12-18 | **Seguridad:** la clave secreta de la importación se compara en tiempo constante (`hash_equals`). |
 | `7.113.6` | 2026-12-11 | **Seguridad:** las descargas de backups y de archivos sueltos se envían como adjunto binario (`nosniff`), sin que el navegador interprete su contenido. |
 | `7.113.5` | 2026-11-19 | Rediseño del panel de admin. Sin cambios de lógica. |
 | `7.113.4` | 2026-11-05 | Compatibilidad declarada PHP 7.4–8.5 y prueba de exportación (`tests/modern-wp-migrator/export-smoke.php`). |

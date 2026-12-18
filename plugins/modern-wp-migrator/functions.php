@@ -1964,7 +1964,9 @@ function ai1wm_is_gzipped_filedata_supported( $file ) {
  * @throws Ai1wm_Not_Valid_Secret_Key_Exception
  */
 function ai1wm_verify_secret_key( $secret_key ) {
-	if ( $secret_key !== get_option( AI1WM_SECRET_KEY ) ) {
+	// Comparación en tiempo constante: evita deducir la clave midiendo el tiempo de respuesta.
+	$stored_key = get_option( AI1WM_SECRET_KEY );
+	if ( ! is_string( $secret_key ) || ! is_string( $stored_key ) || '' === $stored_key || ! hash_equals( $stored_key, $secret_key ) ) {
 		throw new Ai1wm_Not_Valid_Secret_Key_Exception(
 			wp_kses(
 				__( 'Could not authenticate the secret key. The process cannot continue. <a href="https://help.servmask.com/knowledgebase/invalid-secret-key/" target="_blank">Technical details</a>', 'all-in-one-wp-migration' ),

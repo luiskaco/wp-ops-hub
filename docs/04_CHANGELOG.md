@@ -2,6 +2,8 @@
 
 Una línea por cambio relevante, lo más reciente arriba.
 
+- `2026-12-18` — **fix(modern-wp-migrator `7.113.7`):** la clave secreta de la importación se compara en tiempo constante (`hash_equals`) y se rechaza si está vacía o no es texto. Revisión de seguridad tras CVE-2026-19949 de All-in-One WP Migration (inyección SQL de segundo orden, corregida en su 7.110): el fork ya trae la expresión regular corregida, así que no le afectaba.
+
 - `2026-12-11` — **release(modern-wp-migrator `7.113.6`):** tag `modern-wp-migrator-v7.113.6`. Antes, descarga de un backup real por `admin-ajax` en local: cabeceras de adjunto presentes y archivo idéntico byte a byte.
 
 - `2026-12-11` — **fix(modern-wp-migrator `7.113.6`):** las dos descargas por AJAX (backup completo y archivo suelto del navegador de backups) envían `Content-Type: application/octet-stream`, `Content-Disposition: attachment` y `X-Content-Type-Options: nosniff`, para que el navegador no interprete un HTML del backup en la sesión del administrador. Hallado con Plugin Check 2.2.0 (categoría seguridad), que ya no marca avisos de salida sin escapar en los 6 plugins.

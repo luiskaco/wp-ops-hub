@@ -12,6 +12,7 @@ Máximo 10 tareas activas. Al cerrar una tarea, se borra de aquí y se agrega un
 
 ## En curso / Pendiente
 
+- **Pendiente de seguridad (revisión 2026-12-18):** activar verificación en dos pasos en la cuenta de GitHub y proteger las etiquetas `*-v*` del repositorio (las actualizaciones automáticas confían en sus releases); unificar el repositorio de `consent-guard` (`wp-ops-hub`) con el de los demás plugins (`utilities_wordpress`).
 - **`modern-wp-migrator 7.113.6`, publicado el 2026-12-11:** la descarga de backup completo se probó por HTTP en local; falta probar en wp-admin la descarga de un archivo suelto desde el navegador de backups.
 
 - **PUC en `wp-assets-pulse` y `wp-site-ops-toolkit`:** no traen Plugin Update Checker, así que los sitios no ven sus releases. Pendiente hasta que se decida; `consent-guard` sirve de modelo (`includes/updater.php`).
